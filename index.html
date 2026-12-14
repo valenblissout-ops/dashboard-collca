@@ -256,6 +256,33 @@ a.gv-ig:hover { background:rgba(110,181,255,.12); }
 @media (max-width: 1150px) { .gv-grid { grid-template-columns: 1fr; } }
 @media (max-width: 560px) { .gv-btn.o { margin-left:0; margin-top:6px; } .gv-tb td, .gv-tb th { padding:6px 4px; } }
 
+/* ---------- Variantes A/B: aprobar, pedir otra, «Lo que falta» ---------- */
+.gv-btn { cursor:pointer; }
+.gv-btn:hover { filter:brightness(1.06); }
+.gv-btn:focus-visible, .gv-sw:focus-visible, .gv-link:focus-visible { outline:2px solid var(--blue); outline-offset:2px; }
+.gv-vhead { display:flex; justify-content:space-between; align-items:flex-start; gap:8px; flex-wrap:wrap; }
+.gv-switch { display:inline-flex; background:var(--tile); border-radius:999px; padding:2px; }
+.gv-sw { background:transparent; color:var(--mut); border:0; border-radius:999px; padding:4px 10px; font:inherit; font-size:11.5px; font-weight:700; cursor:pointer; }
+.gv-sw.on { background:var(--lime); color:#161616; }
+.gv-badge { display:inline-block; margin:6px 0 4px; background:var(--lime); color:#161616; border-radius:999px; padding:4px 12px; font-size:12.5px; font-weight:700; }
+.gv-falta { margin-top:12px; background:var(--tile); border-radius:12px; padding:10px 14px 12px; }
+.gv-falta .an-h { margin-top:0; }
+.gv-prog { color:var(--mut); font-weight:600; margin-left:6px; }
+.gv-todo { list-style:none; padding:0; margin:4px 0 8px; }
+.gv-todo li { padding:5px 0; border-bottom:1px solid rgba(255,255,255,.07); }
+.gv-todo label { display:flex; gap:9px; align-items:flex-start; font-size:13px; cursor:pointer; }
+.gv-todo input { accent-color:var(--lime); width:16px; height:16px; margin:2px 0 0; flex:none; cursor:pointer; }
+.gv-done { text-decoration:line-through; color:var(--mut); }
+.gv-voz { margin-top:8px; }
+.gv-vozlbl { font-size:11.5px; color:var(--mut); font-weight:600; margin-bottom:4px; }
+.gv-voz audio { width:100%; height:36px; }
+.gv-vozpend { font-size:12.5px !important; color:var(--blue) !important; border:1px dashed var(--blue); border-radius:10px; padding:8px 10px; margin:0 !important; }
+.gv-avisar { text-decoration:none; }
+.gv-undo { margin:8px 0 0 !important; }
+.gv-link { background:none; border:0; padding:0; color:var(--mut); font:inherit; font-size:12px; text-decoration:underline; cursor:pointer; }
+.gv-link:hover { color:var(--ink); }
+@media (max-width: 560px) { .gv-btns .gv-btn { display:block; width:100%; margin-left:0; text-align:center; box-sizing:border-box; } .gv-btns .gv-btn + .gv-btn, .gv-btns .gv-btn + a, .gv-btns a + .gv-btn { margin-top:6px; } }
+
 /* heat */
 .scroll { overflow-x: auto; }
 .dbwrap { overflow: auto; max-height: 72vh; border-radius: 16px; border: 1px solid rgba(255,255,255,.08); -webkit-overflow-scrolling: touch; }
@@ -1034,6 +1061,110 @@ const LI = {"available": true, "contacts": false, "account": "Pedro Uribarrena",
   const GV_SHORT = { "Servicios técnicos y seguridad": "servicios técnicos" };
   const gvRow = (t, i, x) => "<tr><td class=\"gv-t\">" + t + "</td><td>" + i + "</td><td>" + x + "</td></tr>";
   const GV_HEAD = "<tr><th>Tiempo</th><th>Imagen</th><th>Texto en pantalla y voz en off</th></tr>";
+  // Variantes: A es la propuesta aprobada como base; B es la alternativa con otro gancho. Las dos venden el lote.
+  const GV_END = { t: "19–21 s", img: "Misma placa final (logo, URI S.A., Corporación del Sur y 261 6534910)", txt: "Voz: «Collca, fundemos juntos»" };
+  const GV_VARS = {
+    A: {
+      title: "Mismo reel, vendiendo el lote",
+      desc: "Mantiene lo que funcionó: dron, obra real, frases cortas y la misma voz. Cambia el enfoque para vender el lote y la idea de construir ahí tu propio galpón y juntar todas las áreas de tu empresa.",
+      rows: [
+        { t: "0–4 s", img: "Dron sobre los lotes, con la obra de fondo", txt: "«Tu próximo lote empresarial empieza a tomar forma en Collca»" },
+        { t: "4–8 s", img: "Avance de obra desde el aire", txt: "«Cada avance prepara el lugar donde vas a construir el espacio de tu empresa»" },
+        { t: "8–12 s", img: "Toma amplia de los lotes sobre Acceso Sur", txt: "«En Luján de Cuyo, sobre Acceso Sur, elegís tu lote en un punto estratégico»" },
+        { t: "12–16 s", img: "Dron recorriendo los lotes", txt: "«para construir tu galpón y reunir todas las áreas de tu empresa en un mismo lugar»" },
+        { t: "16–19 s", img: "Lotes desde el aire", txt: "«Dejá tus datos y conocé los lotes disponibles»" },
+        GV_END
+      ]
+    },
+    B: {
+      title: "Otro gancho: tu lote propio en vez de seguir alquilando",
+      desc: "Mismo formato de 21 segundos, con tomas de dron y la misma placa final. Arranca con una pregunta para quien hoy alquila y lleva directo al lote propio donde tu empresa puede construir su galpón.",
+      rows: [
+        { t: "0–4 s", img: "Dron sobre los lotes, con Acceso Sur de fondo", txt: "«¿Tu empresa sigue alquilando el lugar donde trabaja?»" },
+        { t: "4–8 s", img: "Avance de obra desde el aire", txt: "«En Collca podés tener tu propio lote para construir tu galpón»" },
+        { t: "8–14 s", img: "Toma amplia de los lotes sobre Acceso Sur", txt: "«En Luján de Cuyo, sobre Acceso Sur, elegís tu lote y reunís todas las áreas de tu empresa en un mismo lugar»" },
+        { t: "14–19 s", img: "Dron recorriendo los lotes", txt: "«Dejá tus datos y conocé los lotes disponibles»" },
+        GV_END
+      ]
+    }
+  };
+  const GV_TODO = [
+    ["dron", "Tomas de dron actuales de los lotes"],
+    ["voz", "Voz en off (ElevenLabs)"],
+    ["edicion", "Edición con los mismos textos animados"],
+    ["meta", "Subir a Meta"]
+  ];
+  const GV_KEY = "collcaReelAvancesVariante";
+  const GV_REPO = "https://github.com/valenblissout-ops/dashboard-collca/issues/new";
+  // Voz en off: el build reemplaza el marcador por el audio (data URI) si existe src/audio/variante_avances.mp3.
+  const GV_VOZ = { A: "", B: "" };
+  const gvVoz = (k) => { const v = GV_VOZ[k] || ""; return v.indexOf("__VOZ_") === 0 ? "" : v; };
+  const gvEmpty = () => ({ shown: "A", approved: null, approvedAt: null, checks: {} });
+  let GV_PREVIEW = null; // vista previa por URL: no lee ni escribe localStorage
+  function gvLoad() {
+    if (GV_PREVIEW) return GV_PREVIEW;
+    try { const s = JSON.parse(localStorage.getItem(GV_KEY) || "null"); if (s && GV_VARS[s.shown]) return Object.assign(gvEmpty(), s); } catch (e) { /* sin almacenamiento */ }
+    return gvEmpty();
+  }
+  function gvSave(s) {
+    if (GV_PREVIEW) { GV_PREVIEW = s; return; }
+    try { localStorage.setItem(GV_KEY, JSON.stringify(s)); } catch (e) { /* sin almacenamiento */ }
+  }
+  const gvFecha = (iso) => { const d = new Date(iso); return isNaN(d) ? "" : d.toLocaleDateString("es-AR", { day: "2-digit", month: "2-digit", year: "numeric" }) + " " + d.toLocaleTimeString("es-AR", { hour: "2-digit", minute: "2-digit" }); };
+  const gvClean = (s) => s.replace(/^«|»$/g, "");
+  function gvIssueUrl(k) {
+    const v = GV_VARS[k];
+    const body = ["Se aprobó la variante " + k + " del reel «Avances» en el dashboard de Collca.", "", "Guión aprobado (texto en pantalla y voz en off):", ""]
+      .concat(v.rows.map((r) => r.t + " · " + r.img + " · " + r.txt))
+      .concat(["", "Qué falta:", "- Tomas de dron actuales de los lotes", "- Voz en off (ElevenLabs)", "- Edición con los mismos textos animados", "- Subir a Meta", "", "Nada se produce ni se publica sin OK de Valentina."])
+      .concat(["", "Guión para la voz en off:", v.rows.slice(0, -1).map((r) => gvClean(r.txt)).join(" ") + " Collca, fundemos juntos."])
+      .join("\n");
+    return GV_REPO + "?title=" + encodeURIComponent("Variante aprobada: Reel · Avances (" + k + ")") + "&body=" + encodeURIComponent(body) + "&labels=" + encodeURIComponent("variante-aprobada");
+  }
+  function gvRender() {
+    const box = $("gvVar"); if (!box) return;
+    const s = gvLoad(), k = s.shown, v = GV_VARS[k];
+    const approvedHere = s.approved === k, approvedOther = s.approved && s.approved !== k;
+    let h = '<div class="gv-vhead"><div class="an-lbl">Variante propuesta</div><div class="gv-switch" role="group" aria-label="Elegir variante">' +
+      ["A", "B"].map((x) => '<button type="button" class="gv-sw' + (x === k ? " on" : "") + '" data-gvshow="' + x + '" aria-pressed="' + (x === k ? "true" : "false") + '">Variante ' + x + (s.approved === x ? " ✓" : "") + "</button>").join("") + "</div></div>";
+    h += '<h3 class="gv-h3" id="gvVarTitle">Variante ' + k + " · " + esc(v.title) + "</h3>";
+    if (approvedHere) h += '<div class="gv-badge" id="gvBadge">✓ Variante ' + k + " aprobada" + (s.approvedAt ? " · " + esc(gvFecha(s.approvedAt)) : "") + "</div>";
+    if (approvedOther) h += '<p class="gv-note">La variante ' + s.approved + " está aprobada. Si aprobás esta, pasa a ser la aprobada.</p>";
+    h += '<p class="an-mut">' + esc(v.desc) + "</p>";
+    h += '<table class="gv-tb">' + GV_HEAD + v.rows.map((r) => gvRow(r.t, esc(r.img), esc(r.txt))).join("") + "</table>";
+    if (!approvedHere) {
+      h += '<h4 class="an-h">Qué hace falta para producirla</h4><ul class="gv-chk">' +
+        '<li><span class="gv-tag">Imágenes</span><span>tomas actuales de dron de los lotes (las de la obra ya están en el original)</span></li>' +
+        '<li><span class="gv-tag">Voz en off</span><span>se genera con ElevenLabs a partir del guión aprobado</span></li>' +
+        '<li><span class="gv-tag">Edición</span><span>mismos textos animados y placa final del original</span></li></ul>';
+      h += '<div class="gv-btns"><button type="button" class="gv-btn" id="gvApprove">Aprobar variante ' + k + '</button><button type="button" class="gv-btn o" id="gvOther">Pedir otra variante</button></div>';
+    } else {
+      const ck = s.checks[k] || {};
+      const done = GV_TODO.filter(([id]) => ck[id]).length;
+      h += '<div class="gv-falta" id="gvFalta"><h4 class="an-h">Lo que falta <span class="gv-prog">' + done + " de " + GV_TODO.length + "</span></h4><ul class=\"gv-todo\">" +
+        GV_TODO.map(([id, txt]) => '<li><label><input type="checkbox" data-gvtodo="' + id + '"' + (ck[id] ? " checked" : "") + "><span" + (ck[id] ? ' class="gv-done"' : "") + ">" + esc(txt) + "</span></label></li>").join("") + "</ul>";
+      const voz = gvVoz(k);
+      h += '<div class="gv-voz"><div class="gv-vozlbl">Voz en off · variante ' + k + "</div>" +
+        (voz ? '<audio controls preload="metadata" src="' + esc(voz) + '"></audio>' : '<p class="gv-vozpend" id="gvVozPend">Voz en off pendiente: se genera con ElevenLabs al aprobar</p>') + "</div>";
+      h += '<div class="gv-btns"><a class="gv-btn o gv-avisar" id="gvAvisar" href="' + esc(gvIssueUrl(k)) + '" target="_blank" rel="noopener noreferrer">Avisar al equipo</a><button type="button" class="gv-btn o" id="gvOther">Ver la otra variante</button></div>';
+      h += '<p class="gv-note">«Avisar al equipo» abre un issue nuevo en GitHub, ya completado con el guión aprobado, para que se genere la voz en off. Se crea recién cuando lo confirmás en GitHub.</p>';
+      h += '<p class="gv-undo"><button type="button" class="gv-link" id="gvUndo">Deshacer aprobación</button></p></div>';
+    }
+    h += '<p class="an-mut" style="margin-top:10px">Nada se produce ni se publica sin tu OK.</p>';
+    box.innerHTML = h;
+    box.querySelectorAll("[data-gvshow]").forEach((b) => b.addEventListener("click", () => { const st = gvLoad(); st.shown = b.dataset.gvshow; gvSave(st); gvRender(); }));
+    const other = $("gvOther");
+    if (other) other.addEventListener("click", () => { const st = gvLoad(); st.shown = st.shown === "A" ? "B" : "A"; gvSave(st); gvRender(); });
+    const ap = $("gvApprove");
+    if (ap) ap.addEventListener("click", () => { const st = gvLoad(); st.approved = st.shown; st.approvedAt = new Date().toISOString(); gvSave(st); gvRender(); });
+    const un = $("gvUndo");
+    if (un) un.addEventListener("click", () => { const st = gvLoad(); st.approved = null; st.approvedAt = null; gvSave(st); gvRender(); });
+    box.querySelectorAll("[data-gvtodo]").forEach((c) => c.addEventListener("change", () => {
+      const st = gvLoad(); st.checks[k] = Object.assign({}, st.checks[k]); st.checks[k][c.dataset.gvtodo] = c.checked; gvSave(st);
+      const span = c.parentNode.querySelector("span"); span.classList.toggle("gv-done", c.checked);
+      const prog = box.querySelector(".gv-prog"); if (prog) prog.textContent = GV_TODO.filter(([id]) => st.checks[k][id]).length + " de " + GV_TODO.length;
+    }));
+  }
   function avancesPanel(o, tag, cls, ctx) {
     const link = (IG_LINKS[o.ad] || "").trim();
     const ig = /^https?:\/\//i.test(link)
@@ -1064,23 +1195,24 @@ const LI = {"available": true, "contacts": false, "account": "Pedro Uribarrena",
       "<p>• <b>Mensaje:</b> genera confianza porque muestra que el proyecto avanza de verdad. Habla de «base» y «espacio», pero no nombra el lote ni lo que cada empresa puede construir ahí.</p>" +
       "<p>• <b>Cierre:</b> «Coordiná una visita» pide un paso grande. En el anuncio de leads, el formulario es el paso natural.</p>" +
       "<p>• <b>Por qué funcionó:</b> " + leadTxt + rubTxt + "</p></div>";
-    const variante =
-      '<div class="card an-new"><div class="an-lbl">Variante propuesta</div><h3 class="gv-h3">Mismo reel, vendiendo el lote</h3>' +
-      '<p class="an-mut">Mantiene lo que funcionó: dron, obra real, frases cortas y la misma voz. Cambia el enfoque para vender el lote y la idea de construir ahí tu propio galpón y juntar todas las áreas de tu empresa.</p>' +
-      '<table class="gv-tb">' + GV_HEAD +
-      gvRow("0–4 s", "Dron sobre los lotes, con la obra de fondo", "«Tu próximo lote empresarial empieza a tomar forma en Collca»") +
-      gvRow("4–8 s", "Avance de obra desde el aire", "«Cada avance prepara el lugar donde vas a construir el espacio de tu empresa»") +
-      gvRow("8–12 s", "Toma amplia de los lotes sobre Acceso Sur", "«En Luján de Cuyo, sobre Acceso Sur, elegís tu lote en un punto estratégico»") +
-      gvRow("12–16 s", "Dron recorriendo los lotes", "«para construir tu galpón y reunir todas las áreas de tu empresa en un mismo lugar»") +
-      gvRow("16–19 s", "Lotes desde el aire", "«Dejá tus datos y conocé los lotes disponibles»") +
-      gvRow("19–21 s", "Misma placa final", "Voz: «Collca, fundemos juntos»") +
-      '</table><h4 class="an-h">Qué hace falta para producirla</h4><ul class="gv-chk">' +
-      '<li><span class="gv-tag">Imágenes</span><span>tomas actuales de dron de los lotes (las de la obra ya están en el original)</span></li>' +
-      '<li><span class="gv-tag">Voz en off</span><span>se genera con ElevenLabs a partir del guión aprobado</span></li>' +
-      '<li><span class="gv-tag">Edición</span><span>mismos textos animados y placa final del original</span></li></ul>' +
-      '<div class="gv-btns"><button type="button" class="gv-btn" aria-disabled="true" title="Por ahora sin acción">Aprobar variante</button><button type="button" class="gv-btn o" aria-disabled="true" title="Por ahora sin acción">Pedir otra variante</button></div>' +
-      '<p class="an-mut" style="margin-top:10px">Nada se produce ni se publica sin tu OK.</p></div>';
+    const variante = '<div class="card an-new" id="gvVar"></div>';
     return '<div class="gv-panel" id="rGv" hidden><div class="gv-top"><button type="button" class="gv-close" id="rGvClose">Cerrar ✕</button></div><div class="gv-grid">' + ficha + guion + variante + "</div></div>";
+  }
+  // Vista previa por URL (para revisar estados sin tocar lo guardado):
+  //   ?reel=avances                      abre el panel
+  //   ?reel=avances&preview=b            abre el panel mostrando la variante B
+  //   ?reel=avances&preview=aprobada     abre el panel con la variante mostrada aprobada
+  //   ?reel=avances&preview=b-aprobada   variante B aprobada
+  // También funciona como hash: #rendimiento&reel=avances&preview=aprobada
+  function gvUrlState() {
+    const raw = (location.search || "").replace(/^\?/, "") + "&" + (location.hash || "").replace(/^#/, "");
+    const p = new URLSearchParams(raw);
+    if (p.get("reel") !== "avances") return null;
+    const pv = (p.get("preview") || "").toLowerCase();
+    const st = gvEmpty();
+    if (/(^|-)b$|^b-/.test(pv)) st.shown = "B";
+    if (pv.indexOf("aprobada") >= 0) { st.approved = st.shown; st.approvedAt = new Date().toISOString(); }
+    return st;
   }
   function bindGv() {
     const card = $("rAdCards").querySelector('[data-gv="1"]'), panel = $("rGv");
@@ -1088,12 +1220,19 @@ const LI = {"available": true, "contacts": false, "account": "Pedro Uribarrena",
     const toggle = (open) => {
       const show = open === undefined ? panel.hidden : open;
       panel.hidden = !show; card.classList.toggle("gv-on", show); card.setAttribute("aria-expanded", show ? "true" : "false");
-      if (show) panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      if (show) panel.scrollIntoView({ block: "nearest" });
     };
     card.addEventListener("click", () => toggle());
     card.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); } });
     $("rGvClose").addEventListener("click", () => { toggle(false); card.focus(); });
-    $("rGv").querySelectorAll('.gv-btn').forEach((b) => b.addEventListener("click", (e) => e.preventDefault()));
+    gvRender();
+    const url = gvUrlState();
+    if (url) {
+      GV_PREVIEW = url; gvRender();
+      if ($("tabR") && $("vR") && $("vR").hidden) $("tabR").click();
+      toggle(true);
+      /* sin scroll automático: la vista previa deja la página arriba */
+    }
   }
 
   function adsCards() {
